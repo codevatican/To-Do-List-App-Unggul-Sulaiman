@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do List App</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="header">
+    <div class="profile">
+      <img src="Itachi.jpg" alt="Foto Profil" class="avatar"/>
+      <div class="profile-info">
+        <h2 class="nama">Unggul Sulaiman</h2>
+        <p class="jabatan">Software Engineer</p>
+      </div>
+    </div>
+    <div class="header-main">
+      <h1 class="judul">To-Do List App</h1>
+      <div class="waktu" id="current-time"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Form Buat Tugas Baru -->
+    <section class="form-section">
+      <h2>Buat Tugas Baru</h2>
+      <form id="todo-form">
+        <textarea id="deskripsi" placeholder="Tulis deskripsi tugas..." required></textarea>
+
+        <label for="prioritas">Prioritas:</label>
+        <select id="prioritas" required>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+
+        <label for="deadline">Deadline:</label>
+        <input type="date" id="deadline" required/>
+
+        <button type="submit">Tambah Tugas</button>
+      </form>
+    </section>
+
+    <!-- Info Prioritas & Status -->
+    <section class="info-section">
+      <h3>Prioritas</h3>
+      <div class="prioritas-info">
+        <div class="info-box low">🟢 Low: <span id="count-low">0</span></div>
+        <div class="info-box medium">🟠 Medium: <span id="count-medium">0</span></div>
+        <div class="info-box high">🔴 High: <span id="count-high">0</span></div>
+      </div>
+
+      <h3>Status</h3>
+      <div class="status-info">
+        <div class="info-box overdue">⚠️ Overdue: <span id="count-overdue">0</span></div>
+        <div class="info-box done">✅ Done: <span id="count-done">0</span></div>
+      </div>
+    </section>
+
+    <!-- Daftar Tugas -->
+    <section class="todo-list-section">
+      <h2>Daftar Tugas</h2>
+      <div class="filters">
+        <input type="date" id="filter-date"/>
+        <select id="filter-prioritas">
+          <option value="">Semua Prioritas</option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+      <ul id="todo-list"></ul>
+    </section>
+
+    <!-- Tugas Selesai -->
+    <section class="done-section">
+      <h2>Tugas Selesai</h2>
+      <div class="filters">
+      <input type="date" id="filter-done-date"/>
+      </div>
+      <ul id="done-list"></ul>
+    </section>
+
+    <!-- Tombol Kontrol -->
+    <div class="control-buttons">
+      <button id="delete-all">Hapus Semua Tugas</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
